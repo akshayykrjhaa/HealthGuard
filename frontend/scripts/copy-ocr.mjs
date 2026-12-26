@@ -12,5 +12,6 @@ const coreFiles = (await readdir(coreDir)).filter((name) => /-lstm\.wasm(\.js)?$
 await Promise.all([
   copyFile(path.join(modules, "tesseract.js", "dist", "worker.min.js"), path.join(target, "worker.min.js")),
   copyFile(path.join(modules, "@tesseract.js-data", "eng", "4.0.0_best_int", "eng.traineddata.gz"), path.join(target, "eng.traineddata.gz")),
+  copyFile(path.join(modules, "@tesseract.js-data", "hin", "4.0.0_best_int", "hin.traineddata.gz"), path.join(target, "hin.traineddata.gz")),
   ...coreFiles.map((name) => copyFile(path.join(coreDir, name), path.join(target, name))),
 ]);
