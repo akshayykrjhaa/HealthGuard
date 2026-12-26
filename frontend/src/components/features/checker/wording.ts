@@ -52,7 +52,7 @@ export const SEVERITY_MARK: Record<Severity, string> = {
 export function shareText(result: ScanResult): string {
   const { title, body } = verdictWording(result);
   const reasons = result.findings.map((f) => `- "${f.quote.replace(/\s+/g, " ")}": ${f.title}. ${f.why}`);
-  return [`${title.toUpperCase()}`, body, ...reasons, "Checked with Adverse. It checks wording, not products."].join("\n");
+  return [`${title.toUpperCase()}`, body, ...reasons, "Checked with HealthGuard. It checks wording, not products."].join("\n");
 }
 
 export const EXAMPLES = [

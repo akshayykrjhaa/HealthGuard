@@ -34,7 +34,7 @@ const fetchPublic: Fetcher = async (url) => {
     dispatcher: agent,
     redirect: "manual",
     signal: AbortSignal.timeout(TIMEOUT_MS),
-    headers: { accept: "text/html", "accept-language": "en", "user-agent": "Mozilla/5.0 (compatible; HealthAdCheck/1.0)" },
+    headers: { accept: "text/html", "accept-language": "en", "user-agent": "Mozilla/5.0 (compatible; HealthGuard/1.0)" },
   });
   return response as unknown as Response;
 };

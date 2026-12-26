@@ -21,7 +21,7 @@ export default function HowItWorks() {
       <div>
         <h1 className="mb-4 text-4xl leading-tight font-bold sm:text-5xl">How it works</h1>
         <p className="text-lg">
-          Adverse compares an ad with a fixed list of claims that the US Food and Drug Administration and Federal Trade Commission
+          HealthGuard compares an ad with a fixed list of claims that the US Food and Drug Administration and Federal Trade Commission
           describe as signs of health fraud. The same ad always gets the same answer, and every mark shows the words that caused it.
         </p>
       </div>

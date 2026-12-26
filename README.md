@@ -1,4 +1,4 @@
-# Adverse
+# HealthGuard
 
 Checks health ads for claims that regulators list as signs of fraud. Paste the text, add a screenshot or give a link. Suspect words are marked, with the reason and the guidance behind it.
 
