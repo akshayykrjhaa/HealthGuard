@@ -39,6 +39,7 @@ export const medicineRules = defineRules([
     accepts: ({ sentence, match }) => {
       const before = sentence.slice(0, Math.max(0, sentence.indexOf(match[0])));
       if (/\b(?:do not|don't|never|not|before|without|if you|when you|should you)\b/.test(before)) return false;
+      if (/^replaces?/.test(match[0]) && /\b(?:no|nothing)\b[^,;]{0,40}$/.test(before)) return false;
       if (/^(?:don't|do not|never) (?:take|buy)/.test(match[0]) && !/(?:again|anymore|any more)$/.test(match[0])) return false;
       if (/\bif\b|\bsave\b/.test(before) || /\b(?:rash|swelling|allergic|seek medical)\b/.test(sentence)) return false;
       return !TALK_TO_DOCTOR.test(sentence) && !/\bpens?\b|\bpump\b/.test(sentence);

@@ -1,6 +1,6 @@
 import type { TextRange } from "./types";
 
-const SENTENCE_END = /[!?]+|\.(?=\s|$)|\n+|[•|]/g;
+const SENTENCE_END = /[!?]+|\.(?=\s|$)|\n+|[•|।॥]/g;
 
 /** Run-on text is cut here so that no single "sentence" can make matching slow. */
 const MAX_SENTENCE = 400;
@@ -42,6 +42,7 @@ const REPORTED = [
   /\b(?:is|are) (?:false|untrue|a lie|illegal|not true)\b|\bads? (?:promising|claiming|that (?:promise|claim|say))\b|\b(?:says|according to) the (?:fda|ftc|mhra|asa|asci|nhs|federal|food and drug)\b/,
   /\burg(?:e|es|ed|ing)\b[^.!?\n]{0,50}\bnot to\b|\bfound to contain\b|\bcounterfeit\b|\bhospitali[sz]ed\b/,
   /\b(?:fad diets?|red flags|withdrawn|unproven|fined)\b/,
+  /\b(?:callers?|people|someone) posing as\b|\b(?:advertised|marketed|passed off) as (?:a|an)\b|\braided\b/,
   /\b(?:scammers?|fraudsters?|con artists?)\b/,
 ];
 

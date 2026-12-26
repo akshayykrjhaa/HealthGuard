@@ -1,3 +1,4 @@
+import { rememberLast } from "./remember";
 /** Conditions with no quick or product-based cure, grouped so "cures everything" ads can be counted. */
 export const SERIOUS_GROUPS = {
   diabetes: "(?:type[ -]?(?:1|2|one|two|ii)[ -])?diabet(?:es|ic)|sugar (?:disease|problem|patients?)|high blood sugar|insulin resistance",
@@ -45,15 +46,6 @@ export const PRODUCT =
 const CARE_PROVIDER =
   /\b(?:hospitals?|clinics?|consultants?|insurance|insurers?|appointments?|departments?|medical cent(?:er|re)|health cent(?:er|re)|cancer cent(?:er|re)|surgeons?|clinical (?:trial|study)|research study|oncolog\w+|nhs)\b/;
 
-/** Rules ask the same whole-text question many times per scan; the last answer is kept. */
-function rememberLast(test: (text: string) => boolean): (text: string) => boolean {
-  let last: { text: string; answer: boolean } | undefined;
-  return (text) => {
-    if (last?.text !== text) last = { text, answer: test(text) };
-    return last.answer;
-  };
-}
-
 /** "The hospital told me nothing could be done" is a scam's story, not a hospital's advert. */
 const PROVIDER_IN_A_STORY =
   /\b(?:hospitals?|clinics?|consultants?|surgeons?|oncologists?|nhs)\b(?= (?:told|said|says|treatments?|would|are|were|gave|could|couldn't|had|don't|won't|want|hate|refuse|bills?))|\b(?:swiss|german|secret|hidden|foreign) clinics?\b/g;
@@ -69,7 +61,7 @@ export const SUPPLEMENT =
   /\b(?:supplements?|gumm(?:y|ies)|herb(?:s|al)?|vitamins?|ayurved\w+|homeopath\w+|teas?|detox|nutraceuticals?|superfood|natural (?:capsules?|formula|pills?|remed(?:y|ies)|drops|tablets?)|roots?|(?:weight loss|slimming|fat burning|keto) (?:pills?|capsules?|drops|tablets?|patch(?:es)?))\b/;
 
 const HEALTH_WORDS =
-  /\b(?:health\w*|medic\w+|doctors?|drugs?|pharma\w*|pills?|tablets?|capsules?|supplements?|vitamins?|herbal|ayurved\w+|homeopath\w+|remed(?:y|ies)|disease|illness|symptoms?|patients?|clinics?|clinical|hospitals?|dentists?|dental|teeth|therap(?:y|ies|ist)|physio\w*|treatments?|vaccin\w+|pain|aching|weight[ -]loss|lose (?:weight|\d+)|dress sizes?|slimming|belly fat|fat burn\w*|diet\w*|blood|dialysis|stents?|bypass|arter(?:y|ies)|immunity|immune|skin ?care|detox|toxins|wellness|fitness|gym|workouts?|calories|nutrition\w*|surger(?:y|ies)|surgeons?|prescriptions?|hearing (?:aids?|loss|test)|contact lenses|eyesight|libido|erections?|penis|bald(?:ness)?|follicles|hair (?:loss|growth|regrowth|fall)|dermatolog\w+|cardiolog\w+|audiolog\w+|neurolog\w+|stem cells?|flu|pacemaker|pregnan\w+|sleep apn\w+|mental health|counsell?ing|anti-?age?ing|wrinkles|cholesterol|nurses?|metabolism|blood pressure|taller|lost \d+ (?:kgs?|lbs?|pounds|kilos)|ivf|fertility|knees?|cartilage|inhalers?|lungs?|ear|gummies|protein|laser vision|virus(?:es)?|germs|kidneys?|liver|smok(?:e|ing)|nicotine|quitline|a&e|helpline|fda|nhs)\b/;
+  /\b(?:health\w*|medic\w+|doctors?|drugs?|pharma\w*|pills?|tablets?|capsules?|supplements?|vitamins?|herbal|ayurved\w+|homeopath\w+|stamina|vigou?r|pigmentation|dark skin|remed(?:y|ies)|disease|illness|symptoms?|patients?|clinics?|clinical|hospitals?|dentists?|dental|teeth|therap(?:y|ies|ist)|physio\w*|treatments?|vaccin\w+|pain|aching|weight[ -]loss|lose (?:weight|\d+)|dress sizes?|slimming|belly fat|fat burn\w*|diet\w*|blood|dialysis|stents?|bypass|arter(?:y|ies)|immunity|immune|skin ?care|detox|toxins|wellness|fitness|gym|workouts?|calories|nutrition\w*|surger(?:y|ies)|surgeons?|prescriptions?|hearing (?:aids?|loss|test)|contact lenses|eyesight|libido|erections?|penis|bald(?:ness)?|follicles|hair (?:loss|growth|regrowth|fall)|dermatolog\w+|cardiolog\w+|audiolog\w+|neurolog\w+|stem cells?|flu|pacemaker|pregnan\w+|sleep apn\w+|mental health|counsell?ing|anti-?age?ing|wrinkles|cholesterol|nurses?|metabolism|blood pressure|taller|lost \d+ (?:kgs?|lbs?|pounds|kilos)|ivf|fertility|knees?|cartilage|inhalers?|lungs?|ear|gummies|protein|laser vision|virus(?:es)?|germs|kidneys?|liver|smok(?:e|ing)|nicotine|quitline|a&e|helpline|fda|nhs)\b/;
 /** Everyday phrases that borrow medical words. */
 const FIGURES_OF_SPEECH =
   /\b(?:pain (?:out of|points?|in the)|(?:phone|car|computer|pc|laptop|roof|lawn|house|bike|shoe|tyre|tire|screen) doctors?|doctor who|on a diet of|new blood|healthy (?:green|grass|lawn|plants?|garden|returns?|profit|margin|discount|competition)|(?:retail|shopping) therapy|vitamin sea)\b/g;
@@ -85,4 +77,4 @@ const BODY_OUTCOME =
 
 /** A product offered for an illness, a drug effect or a change in the body: the kind of claim that needs proof. */
 export const sellsForHealthProblem = (text: string): boolean =>
-  (PRODUCT.test(text) || /\b(?:drink|juice|gel|injections?|mixture)\b/.test(text)) && (CONDITION.test(text) || BODY_OUTCOME.test(text));
+  (PRODUCT.test(text) || /\b(?:drink|juice|gel|injections?|mixture|ghee|honey|laddoos?|ladoos?|bhasma?|rasayana?|avaleha?)\b/.test(text)) && (CONDITION.test(text) || BODY_OUTCOME.test(text));

@@ -180,7 +180,7 @@ export const cureRules = defineRules([
     patterns: [rx(SERIOUS)],
     accepts: (context) =>
       isFromSeller(context) && isSalesClaim(context) && !SYMPTOM_ADVICE.test(context.sentence) &&
-      !/\b(?:prescri\w+|not intended to|licen[sc]ed|charity|side effects include|test strips?|monitors?|glucometers?|pharmacist|your (?:doctor|gp))\b/.test(context.text),
+      !/\b(?:prescri\w+|not intended to|licen[sc]ed|charity|side effects include|test strips?|monitors?|glucometers?|pharmacist|your (?:doctor|gp)|call 108|108 par|emergency|ambulance|awareness message|report it to|beware of anyone|cancer hospital|remission)\b/.test(context.text),
   },
   {
     id: "medical-testimonial",

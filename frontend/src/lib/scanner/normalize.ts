@@ -11,11 +11,14 @@ export interface NormalizedText {
 const LOOKALIKES: Record<string, string> = {
   а: "a", в: "b", с: "c", е: "e", н: "h", к: "k", м: "m", о: "o", р: "p", т: "t", у: "y", х: "x", і: "i", ѕ: "s",
   α: "a", ε: "e", ι: "i", ο: "o", ρ: "p", υ: "u", ν: "v", τ: "t", κ: "k",
-  "’": "'", "‘": "'", "`": "'", "“": '"', "”": '"', "–": "-", "—": "-",
+  "ँ": "ं", "’": "'", "‘": "'", "`": "'", "“": '"', "”": '"', "–": "-", "—": "-",
 };
 const LEET: Record<string, string> = { "0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "@": "a", $: "s", "!": "i" };
 const INVISIBLE = /[\u00ad\u200b-\u200f\u2060\ufeff\ufe0f]/;
 const MARK = /\p{M}/u;
+/** Hindi vowel signs are part of the word. Only the dot is dropped, because the same letter is typed with and without it. */
+const HINDI_SIGN = /[\u0900-\u093b\u093e-\u094f\u0955-\u0957]/;
+const HINDI_DIGIT = /[\u0966-\u096f]/;
 
 /** Words that sellers disguise to get past ad filters. Only these are ever decoded. */
 const WATCHED = [
@@ -40,8 +43,8 @@ function toCells(original: string): Cell[] {
     if (INVISIBLE.test(point)) continue;
     const lowered = point.normalize("NFKD").toLowerCase();
     for (const raw of lowered) {
-      if (MARK.test(raw)) continue;
-      const mapped = LOOKALIKES[raw] ?? raw;
+      if (MARK.test(raw) && !HINDI_SIGN.test(raw)) continue;
+      const mapped = HINDI_DIGIT.test(raw) ? String(raw.charCodeAt(0) - 0x966) : (LOOKALIKES[raw] ?? raw);
       const ch = /\s/.test(mapped) && mapped !== "\n" ? " " : mapped;
       // One cell per UTF-16 unit, so cell numbers equal string positions even for emoji.
       for (let i = 0; i < ch.length; i += 1) cells.push({ ch: ch[i], start, end: offset });
@@ -53,7 +56,7 @@ function toCells(original: string): Cell[] {
 /** Screenshots and forwarded messages wrap mid-sentence; a wrapped line is not a new sentence. */
 function unwrapLines(cells: Cell[]): Cell[] {
   const text = joinCells(cells);
-  const wraps = new Set([...text.matchAll(/(?<=[^.!?:\s] {0,3})\n(?= {0,3}[a-z0-9])/g)].map((match) => match.index));
+  const wraps = new Set([...text.matchAll(/(?<=[^.!?:।\s] {0,3})\n(?= {0,3}[a-z0-9\u0900-\u0963])/g)].map((match) => match.index));
   return cells.map((cell, i) => (wraps.has(i) ? { ...cell, ch: " " } : cell));
 }
 

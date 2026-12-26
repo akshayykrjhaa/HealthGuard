@@ -37,6 +37,24 @@ export const SOURCES = {
     title: "Gut Check: Spotting False Weight Loss Claims",
     url: "https://www.ftc.gov/business-guidance/resources/gut-check-reference-guide-media-spotting-false-weight-loss-claims",
   },
+  "india-dmr": {
+    id: "india-dmr",
+    publisher: "Government of India",
+    title: "Drugs and Magic Remedies (Objectionable Advertisements) Act, 1954",
+    url: "https://www.drugscontrol.tn.gov.in/pages/application_forms/dmr_drug_objectional_advertisement_act.pdf",
+  },
+  "india-ayush": {
+    id: "india-ayush",
+    publisher: "Ministry of Ayush, India",
+    title: "Action on misleading Ayush advertisements",
+    url: "https://pib.gov.in/PressReleasePage.aspx?PRID=2043756",
+  },
+  "india-fssai": {
+    id: "india-fssai",
+    publisher: "FSSAI, India",
+    title: "Nutraceutical Regulations: questions and answers",
+    url: "https://www.fssai.gov.in/upload/uploadfiles/files/FAQs_Nutraceutical_Regulations_06_10_2020.pdf",
+  },
 } as const satisfies Record<string, Source>;
 
 export function sourcesFor(ids: readonly string[]): Source[] {

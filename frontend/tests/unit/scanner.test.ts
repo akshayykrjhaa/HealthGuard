@@ -45,8 +45,8 @@ describe("abstaining", () => {
     ["", "too-short"],
     ["Buy now", "too-short"],
     ["Our new phone has a bright screen and a long battery life for the whole day.", "not-health"],
-    ["Sugar ki bimari ko jad se khatam karein sirf saat din mein ghar baithe", "language"],
-    ["मधुमेह को जड़ से खत्म करें सिर्फ सात दिन में घर बैठे", "language"],
+    ["Nuestras gotas naturales eliminan la diabetes para siempre en siete dias sin medicinas", "language"],
+    ["எங்கள் மருந்து ஏழு நாட்களில் நீரிழிவு நோயை முழுமையாக குணப்படுத்தும்", "language"],
   ])("%j -> %s", (text, reason) => {
     const result = scanAd(text);
     expect(result.verdict).toBe("unclear");

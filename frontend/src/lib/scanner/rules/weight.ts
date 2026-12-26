@@ -2,7 +2,7 @@ import type { MatchContext } from "../types";
 import { defineRules, gap, rx } from "./shared";
 
 const UNIT = "(?:lbs?|pounds?|kgs?|kilos?|kilograms?|stones?)";
-const NUMBER = "(?:\\d+(?:\\.\\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|thirty)";
+const NUMBER = "(?:(?<!\\d)\\d+(?:\\.\\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|thirty)";
 const LOSE = "\\b(?:los(?:e|es|ing|t)|drop(?:s|ped|ping)?|shed(?:s|ding)?|melt(?:s|ed)?(?: away| off)?|burn(?:s|ed)?(?: off)?|reduc(?:e|es|ed)|down)\\b";
 const WORD_NUMBERS: Record<string, number> = {
   a: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twelve: 12, fifteen: 15, twenty: 20, thirty: 30,

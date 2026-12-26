@@ -1,4 +1,5 @@
 import { isNegated, isReported, readsAsReport, sentenceRanges } from "./context";
+import { readsAsNews } from "./india/context";
 import { normalize, type NormalizedText } from "./normalize";
 import { RULES } from "./rules";
 import { sourcesFor } from "./sources";
@@ -84,5 +85,5 @@ export function scanAd(original: string): ScanResult {
   const sentences = sentenceRanges(source.text);
   const matches = RULES.map((rule) => applyRule(rule, original, source, sentences)).filter((f) => f !== undefined);
   const findings = dropRedundant(removeDuplicates([...matches, ...disguiseFindings(original, source)]));
-  return decide(source.text, findings, readsAsReport(source.text));
+  return decide(source.text, findings, readsAsReport(source.text) || readsAsNews(source.text));
 }
