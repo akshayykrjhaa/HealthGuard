@@ -27,4 +27,7 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
+      - name: Install a Hindi font for the screenshot test
+        if: contains(matrix.task, 'e2e')
+        run: sudo apt-get update && sudo apt-get install -y fonts-noto-core
       - run: ${{ matrix.task }}

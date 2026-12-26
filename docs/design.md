@@ -18,7 +18,8 @@ Help an ordinary person decide whether a health ad (a forwarded message, a scree
 
 ## Parts
 - `lib/scanner`: pure functions, run in the browser. Normalise text, match rules, drop negated or reported claims, choose a verdict.
-- `lib/ocr`: reads screenshots in the browser with self-hosted Tesseract files.
+- `lib/scanner/india` and `rules/india`: Indian claims, with English, Hinglish and Devanagari spellings side by side. Hindi puts "not" after the claim, so the whole sentence is checked for a denial.
+- `lib/ocr`: reads screenshots in the browser with self-hosted Tesseract files. English first; if that reads badly, Hindi and English together. Unread patches are read again, and doubtful words are named.
 - `api/page`: fetches a public web page and returns its text. Blocks private addresses.
 - `api/fda`: looks a product name up in openFDA recall and approval records.
 
@@ -27,8 +28,8 @@ Help an ordinary person decide whether a health ad (a forwarded message, a scree
 |---|---|
 | Strong warning signs | One serious finding, or three different suspicious ones |
 | Some warning signs | One or two suspicious findings, or three minor ones |
-| No known warning signs | Ordinary, accountable health message in English with none of the above |
-| Could not check | Too short, not English, not about health, a report about scams, or a product making health promises the rules do not recognise |
+| No known warning signs | Ordinary, accountable health message in a language it reads, with none of the above |
+| Could not check | Too short, another language, not about health, a report about scams, or a product making health promises the rules do not recognise |
 
 ## Look
-Pharmacy auxiliary labels: the small bright stickers put on a dispensed bottle. The verdict is a sticker; the ad is reprinted with the suspect words marked and numbered notes beside it.
+An Indian street: a painted wall carries the headline, a chemist shop stands open, and a quack's "shartiya ilaj" wall ad is struck out. A black and yellow kerb closes the top and bottom of every page. The verdict is a pharmacy label; the ad is reprinted with the suspect words marked and numbered notes beside it.
