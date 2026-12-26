@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #141414;
+  --color-soft: #52564f;
+  --color-paper: #ffffff;
+  --color-tray: #eef0ea;
+  --color-line: #b9bdb2;
+  --color-label-red: #c8161d;
+  --color-label-yellow: #ffd21f;
+  --color-label-blue: #1c4fa1;
+  --color-mark-strong: #ffc4bd;
+  --color-mark-medium: #ffe57a;
+  --color-mark-weak: #dfe3d8;
+  --font-sans: var(--font-atkinson), "Segoe UI", sans-serif;
+  --font-label: var(--font-label-face), "Arial Narrow", sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+  a {
+    color: var(--color-label-blue);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-label-blue);
+    outline-offset: 2px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+/* The dispensary sticker: condensed capitals, hard edge, one flat colour. */
+@utility sticker {
+  border: 2px solid var(--color-ink);
+  border-radius: 3px;
+  padding: 1.25rem 1.5rem;
+}
+@utility sticker-title {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 0.98;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sticker-in {
+    animation: stick 180ms ease-out;
+  }
+  @keyframes stick {
+    from {
+      transform: scale(1.04) rotate(-0.8deg);
+      opacity: 0;
+    }
+  }
+}
+@media print {
+  .no-print {
+    display: none;
+  }
+}
