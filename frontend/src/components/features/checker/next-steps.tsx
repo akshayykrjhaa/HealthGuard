@@ -5,9 +5,9 @@ import type { ScanResult } from "@/lib/scanner";
 import { shareText } from "./wording";
 
 const REPORT = [
+  { place: "India", name: "Advertising Standards Council of India", url: "https://www.ascionline.in/complaint-process/" },
   { place: "United States", name: "FTC ReportFraud", url: "https://reportfraud.ftc.gov/" },
   { place: "United Kingdom", name: "Advertising Standards Authority", url: "https://www.asa.org.uk/make-a-complaint.html" },
-  { place: "India", name: "Advertising Standards Council of India", url: "https://www.ascionline.in/" },
 ];
 
 export function NextSteps({ result }: { result: ScanResult }) {
@@ -27,6 +27,10 @@ export function NextSteps({ result }: { result: ScanResult }) {
       {isWarning && (
         <>
           <h4 className="mt-6 font-bold">Report the ad</h4>
+          <p className="mt-1">
+            India: call the National Consumer Helpline on <a href="tel:1915">1915</a>, or <a href="https://wa.me/918800001915" target="_blank" rel="noreferrer">message it on WhatsApp</a>.
+            For side effects, call the government medicine safety line on <a href="tel:18001803024">1800 180 3024</a>.
+          </p>
           <ul className="mt-1">
             {REPORT.map(({ place, name, url }) => (
               <li key={place} className="py-1">{place}: <a href={url} target="_blank" rel="noreferrer">{name}</a></li>

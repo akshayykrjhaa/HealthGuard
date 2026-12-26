@@ -15,7 +15,7 @@ export function ResultSheet({ text, result, partial }: CheckedAd) {
         {partial && <p className="mt-2 max-w-2xl font-bold">Only the first part of this long page was read.</p>}
       </div>
       {result.findings.length > 0 && (
-        <div className="grid items-start gap-8 md:grid-cols-[5fr_6fr] md:gap-12">
+        <div className="grid items-start gap-8 border-2 border-ink bg-paper p-4 sm:p-8 md:grid-cols-[5fr_6fr] md:gap-12">
           <MarkedAd text={text} findings={result.findings} />
           <FindingNotes findings={result.findings} />
         </div>

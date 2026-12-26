@@ -35,10 +35,13 @@ export function RecordLookup() {
   return (
     <div>
       <h3 className="mb-3 text-xl font-bold">Look the product up</h3>
+      <p className="mb-4">
+        In India, the drug regulator publishes monthly <a href="https://cdsco.gov.in/opencms/opencms/en/Alerts/" target="_blank" rel="noreferrer">lists of fake and failed medicines</a>. They cannot be searched from here.
+      </p>
       <form onSubmit={submit}>
         <label htmlFor="product-name" className="mb-2 block">Search US FDA recall and approval records by product name</label>
         <div className="flex gap-3">
-          <input id="product-name" required minLength={3} maxLength={60} autoComplete="off" value={name} onChange={(event) => setName(event.target.value)} className="min-h-12 min-w-0 flex-1 border border-ink px-3" />
+          <input id="product-name" required minLength={3} maxLength={60} autoComplete="off" value={name} onChange={(event) => setName(event.target.value)} className="min-h-12 min-w-0 flex-1 border border-ink bg-paper px-3" />
           <button type="submit" disabled={state.step === "busy"} className="min-h-12 border-2 border-ink px-5 font-bold enabled:hover:bg-ink enabled:hover:text-white">
             {state.step === "busy" ? "Searching…" : "Search"}
           </button>

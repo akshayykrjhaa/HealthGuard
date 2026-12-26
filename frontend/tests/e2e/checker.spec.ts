@@ -42,9 +42,9 @@ test("editing the ad removes the old verdict", async ({ page }) => {
 });
 
 test("each example gives the result it is meant to show", async ({ page }) => {
-  for (const [name, title] of [["a diabetes cure", "Do not rely on this ad"], ["a slimming tea", "Check before you buy"], ["a vitamin tablet", "No known warning signs"]]) {
+  for (const [name, title] of [["Sugar cure", "Do not rely on this ad"], ["Knee oil", "Do not rely on this ad"], ["Slimming tea", "Check before you buy"], ["Vitamin tablet", "No known warning signs"]]) {
     await page.goto("/");
-    await page.getByRole("button", { name }).click();
+    await page.getByRole("button", { name: new RegExp(name) }).click();
     await page.getByRole("button", { name: "Check this ad" }).click();
     await expect(sticker(page)).toHaveText(title);
   }
@@ -66,6 +66,54 @@ test("a screenshot is read on the device, then checked", async ({ page, context 
   await page.getByRole("button", { name: "Check this ad" }).click();
   await expect(sticker(page)).toHaveText("Do not rely on this ad");
   expect(elsewhere).toEqual([]);
+});
+
+test("each input button starts afresh, and Clear still works", async ({ page }) => {
+  const picture = { name: "broken.png", mimeType: "image/png", buffer: Buffer.from("not a picture") };
+  await page.goto("/");
+  await checkText(page, SCAM);
+  await page.getByText("Screenshot", { exact: true }).click();
+  await expect(sticker(page)).toHaveCount(0);
+  await expect(page.getByLabel("Text we will check")).toHaveValue("");
+
+  await page.getByLabel("Picture of the ad").setInputFiles(picture);
+  await expect(page.getByAltText("Your picture")).toHaveCount(1);
+  await page.getByText("Web link", { exact: true }).click();
+  await page.getByLabel("Address of the page").fill("example.com");
+  await page.getByText("Screenshot", { exact: true }).click();
+  await expect(page.getByAltText("Your picture")).toHaveCount(0);
+  await page.getByText("Web link", { exact: true }).click();
+  await expect(page.getByLabel("Address of the page")).toHaveValue("");
+
+  await page.getByLabel("Address of the page").fill("example.com");
+  await page.getByRole("button", { name: "Clear" }).click();
+  await expect(page.getByLabel("Address of the page")).toHaveValue("");
+  await expect(page.getByRole("radio", { name: "Web link" })).toBeChecked();
+});
+
+test("the input buttons work from the keyboard", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("radio", { name: "Paste text" }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByLabel("Picture of the ad")).toBeVisible();
+  await expect(page.getByRole("radio", { name: "Screenshot" })).toBeChecked();
+});
+
+test("a Hindi screenshot is captured word for word and flagged", async ({ page, context }) => {
+  const ad = "शुगर को जड़ से खत्म करें सिर्फ 30 दिन में। इंसुलिन बंद। फोन करें 98765 43210";
+  const draw = await context.newPage();
+  await draw.setContent(`<div id="ad" style="width:640px;padding:30px;font:30px 'Nirmala UI','Noto Sans Devanagari',sans-serif;background:#1c4fa1;color:#fff">${ad}</div>`);
+  const picture = await draw.locator("#ad").screenshot();
+  await draw.close();
+  await page.goto("/");
+  await page.getByText("Screenshot", { exact: true }).click();
+  await page.getByLabel("Picture of the ad").setInputFiles({ name: "ad.png", mimeType: "image/png", buffer: picture });
+  const captured = page.getByLabel("Text we will check");
+  await expect(captured).not.toHaveValue("", { timeout: 25_000 });
+  expect((await captured.inputValue()).normalize("NFC").replace(/\s+/g, " ")).toBe(ad.normalize("NFC"));
+  await page.getByRole("button", { name: "Check this ad" }).click();
+  await expect(sticker(page)).toHaveText("Do not rely on this ad");
+  await expect(page.getByRole("link", { name: "1915" })).toBeVisible();
 });
 
 test("a new picture removes the old verdict even when it cannot be read", async ({ page }) => {

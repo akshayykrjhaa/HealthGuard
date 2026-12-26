@@ -6,14 +6,13 @@ import { readImage } from "@/lib/ocr";
 
 const MAX_BYTES = 12_000_000;
 const TYPES = ["image/png", "image/jpeg", "image/webp", "image/bmp"];
-const SURE = 75;
 
 type State = { step: "idle" } | { step: "reading"; share: number } | { step: "error"; message: string };
 
 interface Props {
   /** Called when reading begins; the returned function says whether the result is still wanted. */
   onStart: () => () => boolean;
-  onRead: (text: string, sure: boolean) => void;
+  onRead: (text: string, unsureWords: string[]) => void;
 }
 
 export function ImagePanel({ onStart, onRead }: Props) {
@@ -30,11 +29,11 @@ export function ImagePanel({ onStart, onRead }: Props) {
     setPreview(URL.createObjectURL(file));
     setState({ step: "reading", share: 0 });
     try {
-      const { text, confidence } = await readImage(file, (share) => { if (isCurrent()) setState({ step: "reading", share }); });
+      const { text, unsureWords } = await readImage(file, (share) => { if (isCurrent()) setState({ step: "reading", share }); });
       if (!isCurrent()) return setState({ step: "idle" });
       if (!text) return setState({ step: "error", message: "We found no words in that picture. Try a sharper screenshot, or type the ad in." });
       setState({ step: "idle" });
-      onRead(text, confidence >= SURE);
+      onRead(text, unsureWords);
     } catch (error) {
       console.error("Could not read the picture:", error);
       if (isCurrent()) setState({ step: "error", message: "Something went wrong while reading the picture. Try again, or type the ad in." });

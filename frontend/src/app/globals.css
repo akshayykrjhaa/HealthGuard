@@ -2,23 +2,30 @@
 
 @theme {
   --color-ink: #141414;
-  --color-soft: #52564f;
+  --color-soft: #41504a;
   --color-paper: #ffffff;
+  --color-sky: #a9dbe0;
+  --color-chemist: #17513a;
+  --color-road: #3b4243;
+  --color-wall: #d5ebe4;
+  --color-slip-pink: #f9cfc6;
+  --color-slip-green: #c9e4b4;
   --color-tray: #eef0ea;
-  --color-line: #b9bdb2;
+  --color-line: #9fb3ab;
   --color-label-red: #c8161d;
   --color-label-yellow: #ffd21f;
   --color-label-blue: #1c4fa1;
   --color-mark-strong: #ffc4bd;
   --color-mark-medium: #ffe57a;
   --color-mark-weak: #dfe3d8;
-  --font-sans: var(--font-atkinson), "Segoe UI", sans-serif;
+  --font-sans: var(--font-atkinson), "Nirmala UI", "Kohinoor Devanagari", "Noto Sans Devanagari", "Segoe UI", sans-serif;
+  --font-sign: var(--font-sign-face), "Nirmala UI", sans-serif;
   --font-label: var(--font-label-face), "Arial Narrow", sans-serif;
 }
 
 @layer base {
   body {
-    background: var(--color-paper);
+    background: var(--color-wall);
     color: var(--color-ink);
     font-size: 1.0625rem;
     line-height: 1.55;
@@ -46,6 +53,29 @@
   }
 }
 
+@utility wide {
+  width: 100%;
+  max-width: 96rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+}
+/* Whitewashed wall that carries the headline: it ends just past the text and stands on the kerb of the drawing. */
+@utility painted-wall {
+  position: absolute;
+  left: 0;
+  top: 1.75rem;
+  bottom: 2.5rem;
+  width: calc(max((100vw - 96rem) / 2, 0px) + 37rem);
+  background: #f8f5ea;
+  border-top: 0.75rem solid #c9c2ab;
+  border-right: 0.5rem solid #ddd6c0;
+  border-bottom: 1.5rem solid #8f3b2a;
+}
+/* The painted kerb along an Indian road. */
+@utility kerb {
+  height: 0.75rem;
+  background: repeating-linear-gradient(90deg, var(--color-ink) 0 2.5rem, var(--color-label-yellow) 2.5rem 5rem);
+}
 /* The dispensary sticker: condensed capitals, hard edge, one flat colour. */
 @utility sticker {
   border: 2px solid var(--color-ink);

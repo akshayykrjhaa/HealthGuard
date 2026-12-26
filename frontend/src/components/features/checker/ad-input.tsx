@@ -1,9 +1,10 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { ExampleSlips } from "./example-slips";
 import { ImagePanel } from "./image-panel";
 import { LinkPanel } from "./link-panel";
-import { EXAMPLES } from "./wording";
+import { readingNotice } from "./wording";
 
 type Mode = "text" | "image" | "link";
 const MODES: { id: Mode; name: string }[] = [
@@ -22,6 +23,8 @@ export function AdInput({ onCheck, onEdit }: Props) {
   const [mode, setMode] = useState<Mode>("text");
   const [text, setText] = useState("");
   const [notice, setNotice] = useState("");
+  /** A new number gives the picture and link panels a clean start. */
+  const [round, setRound] = useState(0);
 
   /** Counts edits, so a slow picture or page cannot overwrite something newer. */
   const edits = useRef(0);
@@ -38,8 +41,16 @@ export function AdInput({ onCheck, onEdit }: Props) {
     onEdit();
   };
 
+  /** Choosing how to add an ad always begins a new one, so nothing from the last ad is left behind. */
+  const startOver = (next: Mode) => {
+    change("");
+    setMode(next);
+    setRound((count) => count + 1);
+  };
+
   return (
-    <div className="no-print border-2 border-ink bg-tray">
+    <div className="no-print grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] xl:gap-12">
+    <div className="border-2 border-ink bg-paper">
       <fieldset className="flex border-b-2 border-ink">
         <legend className="sr-only">How do you want to add the ad?</legend>
         {MODES.map(({ id, name }) => (
@@ -47,10 +58,7 @@ export function AdInput({ onCheck, onEdit }: Props) {
             key={id}
             className="flex min-h-12 flex-1 cursor-pointer items-center justify-center border-ink px-2 text-center leading-tight not-last:border-r-2 has-checked:bg-ink has-checked:font-bold has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-[-6px] has-focus-visible:outline-label-yellow sm:flex-none sm:px-6"
           >
-            <input type="radio" name="mode" className="sr-only" checked={mode === id} onChange={() => {
-              edits.current += 1;
-              setMode(id);
-            }} />
+            <input type="radio" name="mode" className="sr-only" checked={mode === id} readOnly onClick={() => { if (id !== mode) startOver(id); }} />
             {name}
           </label>
         ))}
@@ -59,14 +67,14 @@ export function AdInput({ onCheck, onEdit }: Props) {
       <div className="p-4 sm:p-6">
         {mode === "image" && (
           <ImagePanel
+            key={round}
             onStart={startReading}
-            onRead={(found, sure) =>
-              change(found, sure ? "Compare this with your picture and fix any wrong words, then check it." : "The picture was hard to read. Please correct the text before you check it.")
-            }
+            onRead={(found, unsureWords) => change(found, readingNotice(unsureWords))}
           />
         )}
         {mode === "link" && (
           <LinkPanel
+            key={round}
             onStart={startReading}
             onRead={(page) => {
               change(page.text, page.truncated ? "This page is long. We read the first part only." : "This is the text we found on the page.");
@@ -98,24 +106,18 @@ export function AdInput({ onCheck, onEdit }: Props) {
             >
               Check this ad
             </button>
-            {text && <button type="button" className="min-h-11 underline" onClick={() => change("")}>Clear</button>}
-            {mode === "text" && !text && (
-              <p>
-                No ad to hand? Try{" "}
-                {EXAMPLES.map(({ name, text: example }, i) => (
-                  <span key={name}>
-                    <button type="button" className="py-1 text-label-blue underline underline-offset-4" onClick={() => change(example)}>{name}</button>
-                    {[", ", " or ", "."][i]}
-                  </span>
-                ))}
-              </p>
-            )}
+            {(text || mode !== "text") && <button type="button" className="min-h-11 underline" onClick={() => startOver(mode)}>Clear</button>}
           </div>
         </form>
       </div>
       <p className="border-t border-line px-4 py-3 text-base text-soft sm:px-6">
         Text and pictures are checked on your device and are not sent to us. Links are opened by our server.
       </p>
+    </div>
+    <ExampleSlips onPick={(example) => {
+      startOver("text");
+      change(example);
+    }} />
     </div>
   );
 }
