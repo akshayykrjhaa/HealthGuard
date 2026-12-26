@@ -10,7 +10,7 @@ export default function Home() {
         <div className="wide relative pt-8 pb-56 sm:pb-76 xl:pt-15 xl:pb-0">
           <h1 className="font-sign text-[clamp(2.4rem,6vw,4rem)] leading-[1.08] xl:max-w-[13ch]">Check a health ad before you trust it</h1>
           <p className="mt-3 max-w-md text-lg">
-            Forwarded cure, slimming powder, shartiya ilaj? We mark the claims that regulators warn about and tell you why. Works with
+            Forwarded remedy, slimming powder, guaranteed cure? We mark the claims that regulators warn about and tell you why. Works with
             English, <span lang="hi">हिन्दी</span> and Hinglish.
           </p>
         </div>

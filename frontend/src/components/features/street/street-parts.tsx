@@ -81,8 +81,8 @@ export function Tenement({ x, y }: Place) {
       <g>
         <rect x="14" y="-200" width="306" height="104" fill="#f4efe0" />
         <g fontFamily="var(--font-sign)">
-          <text x="30" y="-154" fontSize="42" fill="#1c4fa1">शर्तिया इलाज</text>
-          <text x="30" y="-114" fontSize="24" fill="#8f3b2a">शुगर, गठिया • 7 दिन में</text>
+          <text x="30" y="-154" fontSize="33" fill="#1c4fa1">Guaranteed cure</text>
+          <text x="30" y="-114" fontSize="20" fill="#8f3b2a">Sugar, joint pain • in 7 days</text>
         </g>
         <path d="M20-108C90-142 190-150 316-190M22-186C110-172 210-138 312-106" fill="none" stroke="#c8161d" strokeWidth="9" strokeLinecap="round" />
       </g>

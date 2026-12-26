@@ -23,7 +23,7 @@ export const indianPitchRules = [
     family: "guarantee",
     severity: "medium",
     title: "Guarantees a medical result",
-    why: "Honest doctors do not guarantee results, because bodies differ. Words like \"shartiya ilaj\" are a well-known mark of quack ads.",
+    why: "Honest doctors do not guarantee results, because bodies differ. Phrases like \"guaranteed cure\" are a well-known mark of quack ads.",
     sourceIds: ["india-dmr", "fda-tipoffs"],
     patterns: [
       pattern(words("shartiya", "शर्तिया", "(?:100%|sau pratishat|सौ प्रतिशत) (?:gua?rant\\w*|asar\\w*|pakka|result|गारंटी|असर\\S*|ayurvedic asar)", "gua?rant\\w* (?:ke saath|warna|ya)", "गारंटी के साथ", "pakki dawa", "(?:written|likhit(?: me\\w*)?|लिखित(?: में)?) (?:gua?rant\\w*|garanti|गारंटी)", "achook", "achuk", "अचूक", "ramban", "रामबाण", "chamatkari", "चमत्कारी")),

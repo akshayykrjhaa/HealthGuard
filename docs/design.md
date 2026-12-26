@@ -32,4 +32,4 @@ Help an ordinary person decide whether a health ad (a forwarded message, a scree
 | Could not check | Too short, another language, not about health, a report about scams, or a product making health promises the rules do not recognise |
 
 ## Look
-An Indian street: a painted wall carries the headline, a chemist shop stands open, and a quack's "shartiya ilaj" wall ad is struck out. A black and yellow kerb closes the top and bottom of every page. The verdict is a pharmacy label; the ad is reprinted with the suspect words marked and numbered notes beside it.
+An Indian street: a painted wall carries the headline, a chemist shop stands open, and a quack's "guaranteed cure" wall ad is struck out. A black and yellow kerb closes the top and bottom of every page. The verdict is a pharmacy label; the ad is reprinted with the suspect words marked and numbered notes beside it.
