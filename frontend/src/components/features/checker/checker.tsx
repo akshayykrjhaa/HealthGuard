@@ -18,7 +18,11 @@ export function Checker() {
 
   const check = (text: string, partial = false) => {
     setChecked({ text, partial, result: scanAd(text) });
-    requestAnimationFrame(() => resultRef.current?.focus());
+    requestAnimationFrame(() => {
+      // Focus alone centres a result taller than the screen, which skips past the verdict.
+      resultRef.current?.focus({ preventScroll: true });
+      resultRef.current?.scrollIntoView({ block: "start" });
+    });
   };
 
   return (

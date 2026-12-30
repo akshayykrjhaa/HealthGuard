@@ -165,3 +165,9 @@ test("the method page is accessible and fits the screen", async ({ page }) => {
   await expectNoSidewaysScroll(page);
   await page.screenshot({ path: `test-results/method-${test.info().project.name}.png`, fullPage: true });
 });
+
+test("pasting an ad and checking it shows the verdict on screen", async ({ page }) => {
+  await page.goto("/");
+  await checkText(page, SCAM);
+  await expect(sticker(page)).toBeInViewport();
+});
