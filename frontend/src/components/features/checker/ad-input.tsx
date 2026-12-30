@@ -89,10 +89,10 @@ export function AdInput({ onCheck, onEdit }: Props) {
             onCheck(text);
           }}
         >
-          <label htmlFor="ad-text" className="mb-2 block font-bold">{mode === "text" ? "The ad, word for word" : "Text we will check"}</label>
+          <label htmlFor="claim-text" className="mb-2 block font-bold">{mode === "text" ? "The ad, word for word" : "Text we will check"}</label>
           {notice && <p role="status" className="mb-2">{notice}</p>}
           <textarea
-            id="ad-text"
+            id="claim-text"
             value={text}
             onChange={(event) => change(event.target.value)}
             rows={7}

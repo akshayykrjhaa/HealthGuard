@@ -25,10 +25,10 @@ export function LinkPanel({ onStart, onRead }: { onStart: () => () => boolean; o
 
   return (
     <form onSubmit={submit} className="mb-6">
-      <label htmlFor="ad-link" className="mb-2 block font-bold">Address of the page</label>
+      <label htmlFor="claim-link" className="mb-2 block font-bold">Address of the page</label>
       <div className="flex flex-col gap-3 sm:flex-row">
         <input
-          id="ad-link"
+          id="claim-link"
           type="text"
           inputMode="url"
           autoComplete="off"

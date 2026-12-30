@@ -49,9 +49,9 @@ export function ImagePanel({ onStart, onRead }: Props) {
         void read(event.dataTransfer.files[0]);
       }}
     >
-      <label htmlFor="ad-image" className="mb-2 block font-bold">Picture of the ad</label>
+      <label htmlFor="claim-image" className="mb-2 block font-bold">Picture of the ad</label>
       <input
-        id="ad-image"
+        id="claim-image"
         type="file"
         accept={TYPES.join(",")}
         onChange={(event) => {

@@ -171,3 +171,14 @@ test("pasting an ad and checking it shows the verdict on screen", async ({ page 
   await checkText(page, SCAM);
   await expect(sticker(page)).toBeInViewport();
 });
+
+test("an ad blocker's hiding rules leave every input on screen", async ({ page }) => {
+  await page.goto("/");
+  // Copied from EasyList, plus the two sibling names this form used.
+  await page.addStyleTag({ content: "#ad-text, #ad-image, #ad-link, .ad-link { display: none !important }" });
+  await expect(page.getByLabel("The ad, word for word")).toBeVisible();
+  await page.getByText("Screenshot", { exact: true }).click();
+  await expect(page.getByLabel("Picture of the ad")).toBeVisible();
+  await page.getByText("Web link", { exact: true }).click();
+  await expect(page.getByLabel("Address of the page")).toBeVisible();
+});
